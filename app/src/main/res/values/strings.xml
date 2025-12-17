@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Marketplace POC</string>
+
+    <string name="login_title">Marketplace Login</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="btn_login_text">Iniciar Sesión</string>
+    <string name="btn_register_text">Registrarse</string>
+
+    <string name="search_hint">Buscar productos...</string>
+    <string name="btn_add_text">Añadir</string>
+    <string name="default_product_name">Nombre Producto</string>
+
+    <string name="cart_title">Tu Carrito</string>
+    <string name="checkout_text">Finalizar Pedido</string>
+    <string name="cart_product_default">Producto</string>
+</resources>
