@@ -1,14 +1,11 @@
 package com.example.pde4_154489_150739.repository;
 
 import android.app.Application;
-
 import androidx.lifecycle.LiveData;
-
 import com.example.pde4_154489_150739.data.AppDatabase;
 import com.example.pde4_154489_150739.data.dao.MarketplaceDao;
 import com.example.pde4_154489_150739.data.model.CartItem;
 import com.example.pde4_154489_150739.data.model.Product;
-
 import java.util.List;
 
 public class MarketplaceRepository {
@@ -22,7 +19,6 @@ public class MarketplaceRepository {
         mAllProducts = mMarketplaceDao.getAllProducts();
     }
 
-    // --- PRODUCTOS ---
     public LiveData<List<Product>> getAllProducts() {
         return mAllProducts;
     }
@@ -31,14 +27,12 @@ public class MarketplaceRepository {
         return mMarketplaceDao.searchProducts(query);
     }
 
-    // Método auxiliar para insertar datos de prueba (Seed)
     public void insertProduct(Product product) {
         AppDatabase.databaseWriteExecutor.execute(() -> {
             mMarketplaceDao.insertProduct(product);
         });
     }
 
-    // --- CARRITO ---
     public LiveData<List<CartItem>> getCartItems(String email) {
         return mMarketplaceDao.getCartItemsByUser(email);
     }

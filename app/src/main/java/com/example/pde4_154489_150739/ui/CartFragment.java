@@ -10,6 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.pde4_154489_150739.databinding.FragmentCartBinding;
@@ -31,33 +32,36 @@ public class CartFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        viewModel = new ViewModelProvider(this).get(MarketplaceViewModel.class);
+        viewModel = new ViewModelProvider(requireActivity()).get(MarketplaceViewModel.class);
 
-        setupRecyclerView();
+        adapter = new CartAdapter(item -> {
+            viewModel.removeFromCart(item);
+            Toast.makeText(getContext(), "Producto eliminado", Toast.LENGTH_SHORT).show();
+        });
+
+        binding.rvCartItems.setLayoutManager(new LinearLayoutManager(getContext()));
+        binding.rvCartItems.setAdapter(adapter);
+
+        binding.btnBack.setOnClickListener(v -> {
+            Navigation.findNavController(view).popBackStack();
+        });
 
         viewModel.getMyCart().observe(getViewLifecycleOwner(), cartItems -> {
             adapter.setCartItems(cartItems);
-            // Calcular total (opcional para visualización rápida)
+
             double total = 0;
-            for (com.example.pde4_154489_150739.data.model.CartItem item : cartItems) {
-                total += item.getProductPrice();
+            if (cartItems != null) {
+                for (com.example.pde4_154489_150739.data.model.CartItem item : cartItems) {
+                    total += item.getProductPrice() * item.getQuantity();
+                }
             }
-            binding.btnCheckout.setText("Pagar " + String.format("%.2f €", total));
+            binding.tvTotalPrice.setText(String.format("%.2f €", total));
         });
 
         binding.btnCheckout.setOnClickListener(v -> {
             viewModel.checkout();
-            Toast.makeText(getContext(), "¡Pedido realizado con éxito!", Toast.LENGTH_LONG).show();
-            // Volver atrás
-            getParentFragmentManager().popBackStack();
+            Toast.makeText(getContext(), "¡Compra realizada con éxito!", Toast.LENGTH_LONG).show();
+            Navigation.findNavController(view).popBackStack();
         });
-    }
-
-    private void setupRecyclerView() {
-        adapter = new CartAdapter(item -> {
-            viewModel.removeFromCart(item);
-        });
-        binding.rvCart.setLayoutManager(new LinearLayoutManager(getContext()));
-        binding.rvCart.setAdapter(adapter);
     }
 }

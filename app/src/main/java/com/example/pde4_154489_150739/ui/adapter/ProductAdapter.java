@@ -22,7 +22,6 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
     private List<Product> productList = new ArrayList<>();
     private final OnProductClickListener listener;
 
-    // Interfaz para manejar clicks (añadir al carrito)
     public interface OnProductClickListener {
         void onAddToCartClick(Product product);
     }
@@ -72,10 +71,11 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
             tvName.setText(product.getName());
             tvPrice.setText(String.format("%.2f €", product.getPrice()));
 
-            // Cargar imagen con Glide
             Glide.with(itemView.getContext())
                     .load(product.getImageUrl())
-                    .placeholder(android.R.drawable.ic_menu_gallery) // Imagen por defecto si falla
+                    .centerCrop()
+                    .placeholder(android.R.drawable.ic_menu_gallery)
+                    .error(android.R.drawable.stat_notify_error)
                     .into(ivImage);
 
             btnAdd.setOnClickListener(v -> listener.onAddToCartClick(product));

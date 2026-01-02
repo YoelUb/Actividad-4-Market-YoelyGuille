@@ -16,7 +16,6 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.example.pde4_154489_150739.R;
 import com.example.pde4_154489_150739.databinding.FragmentLoginBinding;
 
-
 public class LoginFragment extends Fragment {
 
     private FragmentLoginBinding binding;
@@ -33,7 +32,6 @@ public class LoginFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         auth = FirebaseAuth.getInstance();
 
-        // Si ya está logueado, ir directo a productos
         if (auth.getCurrentUser() != null) {
             navigateToProducts();
         }
@@ -49,13 +47,8 @@ public class LoginFragment extends Fragment {
         });
 
         binding.btnRegister.setOnClickListener(v -> {
-            String email = binding.etEmail.getText().toString();
-            String pass = binding.etPassword.getText().toString();
-            if (!email.isEmpty() && !pass.isEmpty()) {
-                registerUser(email, pass);
-            } else {
-                Toast.makeText(getContext(), "Rellena todos los campos", Toast.LENGTH_SHORT).show();
-            }
+            NavController navController = Navigation.findNavController(requireView());
+            navController.navigate(R.id.action_loginFragment_to_registerFragment);
         });
     }
 
@@ -63,18 +56,6 @@ public class LoginFragment extends Fragment {
         auth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
-                        navigateToProducts();
-                    } else {
-                        Toast.makeText(getContext(), "Error: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
-                    }
-                });
-    }
-
-    private void registerUser(String email, String password) {
-        auth.createUserWithEmailAndPassword(email, password)
-                .addOnCompleteListener(task -> {
-                    if (task.isSuccessful()) {
-                        Toast.makeText(getContext(), "Registro exitoso", Toast.LENGTH_SHORT).show();
                         navigateToProducts();
                     } else {
                         Toast.makeText(getContext(), "Error: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();

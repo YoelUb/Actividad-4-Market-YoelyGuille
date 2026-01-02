@@ -36,19 +36,15 @@ public class ProductListFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        viewModel = new ViewModelProvider(this).get(MarketplaceViewModel.class);
-
-        // Cargar datos de prueba si es la primera vez
+        viewModel = new ViewModelProvider(requireActivity()).get(MarketplaceViewModel.class);
         viewModel.seedData();
 
         setupRecyclerView();
 
-        // Observar productos
         viewModel.getAllProducts().observe(getViewLifecycleOwner(), products -> {
             adapter.setProducts(products);
         });
 
-        // Búsqueda
         binding.etSearch.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -64,16 +60,19 @@ public class ProductListFragment extends Fragment {
             public void afterTextChanged(Editable s) {}
         });
 
-        // Navegar al carrito
         binding.fabCart.setOnClickListener(v ->
                 Navigation.findNavController(view).navigate(R.id.action_productListFragment_to_cartFragment)
+        );
+
+        binding.fabProfile.setOnClickListener(v ->
+                Navigation.findNavController(view).navigate(R.id.action_productListFragment_to_profileFragment)
         );
     }
 
     private void setupRecyclerView() {
         adapter = new ProductAdapter(product -> {
             viewModel.addToCart(product);
-            Toast.makeText(getContext(), "Añadido al carrito", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), "Añadido al carrito: " + product.getName(), Toast.LENGTH_SHORT).show();
         });
         binding.rvProducts.setLayoutManager(new LinearLayoutManager(getContext()));
         binding.rvProducts.setAdapter(adapter);
